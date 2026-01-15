@@ -11,9 +11,22 @@ class JabatanController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $jabatan = Jabatan::all();
+        $query = Jabatan::query();
+
+        // Handle search
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('nama_jabatan', 'like', '%' . $search . '%')
+                  ->orWhere('gapok_jabatan', 'like', '%' . $search . '%')
+                  ->orWhere('tunjangan_jabatan', 'like', '%' . $search . '%')
+                  ->orWhere('uang_makan_perhari', 'like', '%' . $search . '%');
+            });
+        }
+
+        $jabatan = $query->get();
         return view('masterdata.jabatan.index', compact('jabatan'));
 
     }
@@ -23,7 +36,7 @@ class JabatanController extends Controller
      */
     public function create()
     {
-        return view('jabatan.tambah');
+        return view('masterdata.jabatan.tambah');
     }
 
     /**
@@ -64,7 +77,7 @@ class JabatanController extends Controller
      */
     public function edit(Jabatan $jabatan)
     {
-        return view('jabatan.edit', compact('jabatan'));
+        return view('masterdata.jabatan.edit', compact('jabatan'));
     }
 
     /**

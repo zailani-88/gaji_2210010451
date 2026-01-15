@@ -12,14 +12,35 @@
             <div class="card">
                 <div class="card-header">
                     <h2 class="card-title"><strong>Table Data Jabatan</strong></h2>
-                    <a href="{{ route('jabatan.create') }}" class="btn btn-primary btn-md float-right"> Tambah Jabatan</a>
-
-                    <a href="{{ route('print.jabatan') }}" class="btn btn-success btn-md"> Print Jabatan</a>
-                    <a href="{{ route('grafik.jabatan') }}" class="btn btn-danger btn-md"> Grafik Jabatan</a>
-                    <a href="{{ route('export.excel') }}" class="btn btn-info btn-md"> Export Excel</a>
-
+                    <div class="float-right">
+                        <a href="{{ route('jabatan.create') }}" class="btn btn-primary btn-md"> Tambah Jabatan</a>
+                        <a href="{{ route('print.jabatan') }}" class="btn btn-success btn-md"> Print Jabatan</a>
+                        <a href="{{ route('grafik.jabatan') }}" class="btn btn-danger btn-md"> Grafik Jabatan</a>
+                        <a href="{{ route('export.excel') }}" class="btn btn-info btn-md"> Export Excel</a>
+                    </div>
                 </div>
                 <div class="card-body">
+                    <!-- Form Pencarian -->
+                    <form method="GET" action="{{ route('jabatan.index') }}" class="mb-3">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" name="search" class="form-control" placeholder="Cari berdasarkan nama jabatan, gapok, tunjangan, atau uang makan..." value="{{ request('search') }}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="fas fa-search"></i> Cari
+                                        </button>
+                                        @if(request('search'))
+                                            <a href="{{ route('jabatan.index') }}" class="btn btn-secondary">
+                                                <i class="fas fa-times"></i> Reset
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
                     <div class="table-responsive">
                         <table class="table table-bordered">
                             <tr>

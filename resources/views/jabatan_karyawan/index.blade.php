@@ -15,6 +15,27 @@
                     <a href="{{ route('jabatan-karyawan.create') }}" class="btn btn-primary btn-md float-right"> Tambah Jabatan Karyawan</a>
                 </div>
                 <div class="card-body">
+                    <!-- Form Pencarian -->
+                    <form method="GET" action="{{ route('jabatan-karyawan.index') }}" class="mb-3">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="text" name="search" class="form-control" placeholder="Cari berdasarkan nama jabatan, nama karyawan, atau tanggal mulai..." value="{{ request('search') }}">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-primary" type="submit">
+                                            <i class="fas fa-search"></i> Cari
+                                        </button>
+                                        @if(request('search'))
+                                            <a href="{{ route('jabatan-karyawan.index') }}" class="btn btn-secondary">
+                                                <i class="fas fa-times"></i> Reset
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+
                     <div class="table-responsive">
                         <table class="table table-bordered">
                             <tr>

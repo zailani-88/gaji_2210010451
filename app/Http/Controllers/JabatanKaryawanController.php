@@ -13,9 +13,25 @@ class JabatanKaryawanController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $jabatanKaryawan = JabatanKaryawan::with(['jabatan', 'karyawan'])->get();
+        $query = JabatanKaryawan::with(['jabatan', 'karyawan']);
+
+        // Handle search
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->whereHas('jabatan', function($query) use ($search) {
+                    $query->where('nama_jabatan', 'like', '%' . $search . '%');
+                })
+                ->orWhereHas('karyawan', function($query) use ($search) {
+                    $query->where('nama_lengkap', 'like', '%' . $search . '%');
+                })
+                ->orWhere('tanggal_mulai', 'like', '%' . $search . '%');
+            });
+        }
+
+        $jabatanKaryawan = $query->get();
 
         return view('jabatan_karyawan.index', compact('jabatanKaryawan'));
     }
